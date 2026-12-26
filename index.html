@@ -17,18 +17,18 @@
 /* Layout: a concierge "dossier". Each step of the service is a numbered file with its own video;
    proof is shown as real phone screenshots; one oxblood band carries the scarcity message. */
 :root {
-  --paper: #F6F4F7;
+  --paper: #F7F3EC;
   --surface: #FFFFFF;
-  --ink: #1A1830;
-  --muted: #5F5B70;
-  --line: #E1DDE6;
-  --wine: #A8325C;
+  --ink: #1E1A17;
+  --muted: #6A6259;
+  --line: #E4DCCF;
+  --wine: #8A2246;
   --wine-ink: #FFFFFF;
-  --blush: #F2E4EA;
-  --header: #E9E4EC;
-  --stage: #1A1830;
-  --stage-2: #3A1E33;
-  --stage-fg: #F3EEF6;
+  --blush: #EFE6D8;
+  --header: #EEE7DB;
+  --stage: #1E1A17;
+  --stage-2: #4A1526;
+  --stage-fg: #F5EFE6;
 
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --body: "Hanken Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -49,8 +49,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* Dark sections: same tokens, redefined locally */
 .dark {
-  --paper: #121017; --surface: #1C1923; --ink: #F3EFF6; --muted: #ADA7BA; --line: #2F2B39;
-  --wine: #EC8FAE; --wine-ink: #1A0D13; --blush: #2B1D27;
+  --paper: #151210; --surface: #1F1B18; --ink: #F5EFE6; --muted: #B5AB9E; --line: #332D27;
+  --wine: #E6D5BC; --wine-ink: #1E1A17; --blush: #2A241E;
   background: var(--paper); color: var(--ink); color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -100,7 +100,7 @@ p { margin: 0; }
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
   background: color-mix(in srgb, var(--header) 92%, transparent);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #DCD6E0;
+  border-bottom: 1px solid #DDD3C3;
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .brand { text-decoration: none; display: grid; line-height: 1; }
@@ -111,7 +111,7 @@ p { margin: 0; }
 .nav a:hover { color: var(--ink); }
 .site-header .btn { padding: 11px 18px; font-size: 0.92rem; }
 .head-actions { display: flex; align-items: center; gap: 10px; }
-.ig-link { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--ink); border: 1px solid #DCD6E0; text-decoration: none; transition: color .15s ease, border-color .15s ease; }
+.ig-link { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--ink); border: 1px solid #DDD3C3; text-decoration: none; transition: color .15s ease, border-color .15s ease; }
 .ig-link:hover { color: var(--wine); border-color: var(--wine); }
 .ig-follow { display: inline-flex; align-items: center; gap: 10px; justify-self: start; color: var(--ink); text-decoration: none; font-size: 0.95rem; }
 .ig-follow b { color: var(--wine); font-weight: 600; }
@@ -264,6 +264,7 @@ p { margin: 0; }
 .band h2 { font-size: var(--step-4); }
 .band p { opacity: .85; margin-top: 14px; max-width: 56ch; font-size: var(--step-1); }
 .band .btn { background: var(--wine); color: var(--wine-ink); }
+.dark .btn-primary, .dark.band .btn { background: #8A2246; color: #FFFFFF; }
 
 /* Packages */
 .plans { display: grid; gap: 20px; }

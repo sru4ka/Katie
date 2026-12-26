@@ -17,18 +17,19 @@
 /* Layout: a concierge "dossier". Each step of the service is a numbered file with its own video;
    proof is shown as real phone screenshots; one oxblood band carries the scarcity message. */
 :root {
-  --paper: #F7F3EC;
-  --surface: #FFFFFF;
-  --ink: #1E1A17;
-  --muted: #6A6259;
-  --line: #E4DCCF;
-  --wine: #8A2246;
-  --wine-ink: #FFFFFF;
-  --blush: #EFE6D8;
-  --header: #EEE7DB;
-  --stage: #1E1A17;
-  --stage-2: #4A1526;
-  --stage-fg: #F5EFE6;
+  /* Palette: Platinum White, Brushed Silver, Deep Burgundy, Obsidian Black, Graphite Grey */
+  --paper: #F2F2F0;
+  --surface: #F2F2F0;
+  --ink: #19191C;
+  --muted: #77797E;
+  --line: #DADBDD;
+  --wine: #4B1426;
+  --wine-ink: #F2F2F0;
+  --blush: #DADBDD;
+  --header: #DADBDD;
+  --stage: #19191C;
+  --stage-2: #4B1426;
+  --stage-fg: #F2F2F0;
 
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --body: "Hanken Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -49,8 +50,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* Dark sections: same tokens, redefined locally */
 .dark {
-  --paper: #151210; --surface: #1F1B18; --ink: #F5EFE6; --muted: #B5AB9E; --line: #332D27;
-  --wine: #E6D5BC; --wine-ink: #1E1A17; --blush: #2A241E;
+  --paper: #19191C; --surface: #19191C; --ink: #F2F2F0; --muted: #DADBDD; --line: color-mix(in srgb, #77797E 45%, #19191C);
+  --wine: #DADBDD; --wine-ink: #19191C; --blush: #4B1426;
   background: var(--paper); color: var(--ink); color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -100,7 +101,7 @@ p { margin: 0; }
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
   background: color-mix(in srgb, var(--header) 92%, transparent);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #DDD3C3;
+  border-bottom: 1px solid #77797E;
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .brand { text-decoration: none; display: grid; line-height: 1; }
@@ -111,7 +112,7 @@ p { margin: 0; }
 .nav a:hover { color: var(--ink); }
 .site-header .btn { padding: 11px 18px; font-size: 0.92rem; }
 .head-actions { display: flex; align-items: center; gap: 10px; }
-.ig-link { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--ink); border: 1px solid #DDD3C3; text-decoration: none; transition: color .15s ease, border-color .15s ease; }
+.ig-link { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--ink); border: 1px solid #77797E; text-decoration: none; transition: color .15s ease, border-color .15s ease; }
 .ig-link:hover { color: var(--wine); border-color: var(--wine); }
 .ig-follow { display: inline-flex; align-items: center; gap: 10px; justify-self: start; color: var(--ink); text-decoration: none; font-size: 0.95rem; }
 .ig-follow b { color: var(--wine); font-weight: 600; }
@@ -136,7 +137,7 @@ p { margin: 0; }
 .video.yt::after { display: none; }
 .yt-cover { all: unset; position: absolute; inset: 0; cursor: pointer; display: block; color: var(--stage-fg); }
 .yt-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.yt-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,20,.15), rgba(10,8,20,.55)); }
+.yt-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,25,28,.15), rgba(25,25,28,.55)); }
 .yt-cover > span { z-index: 1; }
 .yt-cover:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -176,7 +177,7 @@ p { margin: 0; }
 .update-card {
   position: relative; z-index: 2; justify-self: end; margin: -28px 12px 0 0; width: min(300px, 88%);
   background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
-  padding: 14px 16px; box-shadow: 0 18px 40px -18px rgba(20, 10, 30, .45);
+  padding: 14px 16px; box-shadow: 0 18px 40px -18px rgba(25, 25, 28, .45);
   display: grid; gap: 6px; font-size: 0.88rem;
 }
 @media (min-width: 900px) { .update-card { margin-right: -24px; } }
@@ -242,7 +243,7 @@ p { margin: 0; }
 
 .proof-card button { all: unset; cursor: zoom-in; display: block; border-radius: 16px; }
 .proof-card button:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
-.proof-card img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 24px 50px -28px rgba(20, 10, 30, .5); }
+.proof-card img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 24px 50px -28px rgba(25, 25, 28, .5); }
 .src { justify-self: start; font-family: var(--mono); font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
 .proof-card { break-inside: avoid; margin: 0 0 24px; }
 .proof-summary { margin-top: clamp(24px, 4vw, 40px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
@@ -253,7 +254,7 @@ p { margin: 0; }
 .proof-summary span { color: var(--muted); font-size: 0.95rem; }
 .privacy-note { margin-top: 24px; font-size: 0.85rem; color: var(--muted); }
 .zoom { border: 0; padding: 0; background: transparent; max-width: min(92vw, 720px); max-height: 92vh; }
-.zoom::backdrop { background: rgba(10, 8, 14, .85); }
+.zoom::backdrop { background: rgba(25, 25, 28, .85); }
 .zoom img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 14px; margin-inline: auto; }
 .zoom button { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 1.4rem; cursor: pointer; }
 
@@ -264,7 +265,7 @@ p { margin: 0; }
 .band h2 { font-size: var(--step-4); }
 .band p { opacity: .85; margin-top: 14px; max-width: 56ch; font-size: var(--step-1); }
 .band .btn { background: var(--wine); color: var(--wine-ink); }
-.dark .btn-primary, .dark.band .btn { background: #8A2246; color: #FFFFFF; }
+.dark .btn-primary, .dark.band .btn { background: #4B1426; color: #F2F2F0; }
 
 /* Packages */
 .plans { display: grid; gap: 20px; }
@@ -380,10 +381,7 @@ input:user-invalid, select:user-invalid { border-color: var(--wine); }
       <a href="#packages">Packages</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="head-actions">
-      <a class="ig-link" href="https://www.instagram.com/katiesdatingconcierge/" target="_blank" rel="noopener" aria-label="Katie's Dating Concierge on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-      <a class="btn btn-primary" href="#application">Apply</a>
-    </div>
+    <a class="btn btn-primary" href="#application">Apply</a>
   </div>
 </header>
 
@@ -398,10 +396,7 @@ input:user-invalid, select:user-invalid { border-color: var(--wine); }
         <p class="lede">We run your dating apps for you, from first match to booked date.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#application">Apply now <span class="arrow">→</span></a>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://www.instagram.com/katiesdatingconcierge/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg> Follow us on Instagram</a>
-            <a class="btn btn-ghost" href="#results">See client results</a>
-          </div>
+          <a class="btn btn-ghost" href="#results">See client results</a>
         </div>
         <div class="pill-row" aria-label="What's included">
           <span>No swiping</span>
@@ -745,7 +740,7 @@ input:user-invalid, select:user-invalid { border-color: var(--wine); }
         <div class="success" id="apply-success" hidden>
           <p class="eyebrow">Application received</p>
           <h3>Thank you, <span id="success-name">we'll be in touch</span>.</h3>
-          <p>Katie will review your application and reach out by email to book your private strategy call. In the meantime, follow along on Instagram.</p>
+          <p>Katie will review your application and reach out by email to book your private strategy call. In the meantime, see what our clients say.</p>
           <a class="btn btn-ghost" href="#results">See client results</a>
         </div>
       </div>
